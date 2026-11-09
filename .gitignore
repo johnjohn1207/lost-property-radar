@@ -1,0 +1,18 @@
+# 編譯與二進位輸出檔
+build/
+*.bin
+*.hex
+*.elf
+
+# 敏感個資與金鑰組態（本機測試使用，不推上 GitHub）
+secrets.h
+config.h
+*.env
+
+# IDE 設定與系統暫存
+.vscode/
+.idea/
+.arduinoIDE/
+Thumbs.db
+*.log
+螢幕擷取畫面*.png
