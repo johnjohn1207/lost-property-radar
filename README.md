@@ -58,21 +58,21 @@
 
 ### 第二步：ESP32 韌體設定與燒錄
 
-1. 使用 **Arduino IDE** 開啟 `BLEGATE_POC/BLEGATE_POC.ino`。
-2. 修改程式碼前段的組態參數：
+1. **安裝相依函式庫**：
+   * 開啟 Arduino IDE，點選左側「程式庫管理員（Library Manager）」。
+   * 搜尋並安裝 **`WiFiManager`**（作者為 **`tzapu`**）。
+2. 使用 **Arduino IDE** 開啟 `BLEGATE_POC/BLEGATE_POC.ino`。
+3. 修改程式碼前段的組態參數：
    ```cpp
    // 替換為你的 Google Apps Script /exec 網址
    const char* SERVER_URL = "https://script.google.com/macros/s/.../exec";
-
-   // 填入現場 Wi-Fi 或個人行動熱點資訊
-   wifiMulti.addAP("YOUR_PRIMARY_WIFI_SSID", "YOUR_PRIMARY_WIFI_PASSWORD");
-   wifiMulti.addAP("YOUR_BACKUP_WIFI_SSID", "YOUR_BACKUP_WIFI_PASSWORD");
    ```
-3. **Arduino IDE 關鍵編譯設定（重要）**：
+   *註：Wi-Fi SSID 與密碼完全無需在程式碼中寫死，開機後透過手機連接 `Radar-Gate-Setup` 熱點即可於網頁動態設定。*
+4. **Arduino IDE 關鍵編譯設定（重要）**：
    * **開發板**：`ESP32 Dev Module`
    * **Partition Scheme**：務必選取 **`Huge APP (3MB No OTA/1MB SPIFFS)`**（Wi-Fi + BLE 同時載入編譯體積達 1.7 MB，預設分割表會編譯失敗）。
    * **Upload Speed**：建議設定為 **`115200`** 或 **`460800`**。
-4. 點選「上傳」進行韌體燒錄。
+5. 點選「上傳」進行韌體燒錄。
 
 ---
 
