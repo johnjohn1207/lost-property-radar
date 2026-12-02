@@ -1,0 +1,42 @@
+// 【使用說明】請將本檔案複製一份並重新命名為 config.h（置於 BLEGATE_POC/ 內），再填入實際端點網址。
+#ifndef CONFIG_H
+#define CONFIG_H
+
+#include <Arduino.h>
+
+// =========================================================================
+// 1. 燒錄前必改：單機出廠預設識別設定（連網後可於本機 Web 維護頁動態修改並存進 NVS）
+// =========================================================================
+const String GATE_ID = "GATE_01";
+const String LOCATION_DESC = "圖書館 1 樓大門";
+
+// =========================================================================
+// 2. 網路與 API 端點設定（請替換為實際端點，勿將含真實金鑰的 config.h 推上 GitHub）
+// =========================================================================
+const char* SERVER_URL = "https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec";
+const char* API_KEY = ""; // 預留欄位：串接 API Gateway 時填入 Bearer Token
+
+// =========================================================================
+// 3. 感應過濾與抗抖動參數
+// =========================================================================
+const String TARGET_PREFIX = "RADAR_";          // 目標物品 BLE 廣播名稱前綴
+const int RSSI_THRESHOLD = -55;                 // 訊號強度門檻（桌面測試 -55 dBm / 走廊實地 -65 dBm）
+const int CONFIRM_HITS = 2;                     // 抗抖動：時間視窗內需連續命中幾次才判定過閘
+const unsigned long CONFIRM_WINDOW_MS = 3000;   // 抗抖動有效時間視窗（毫秒）
+const unsigned long COOLDOWN_MS = 10000;        // 單一物品防抖冷卻時間（毫秒）
+
+// =========================================================================
+// 4. 系統硬體與穩定度參數
+// =========================================================================
+const int LED_PIN = 2;                          // ESP32 板載藍色指示燈腳位
+const int BUZZER_PIN = 18;                      // 有源蜂鳴器控制腳位（未接蜂鳴器時設為 -1 即可關閉）
+
+// 出廠預設掛失清單（開機後可於本機 Web 維護頁動態增刪，會以 NVS 為準）
+const String LOST_ITEMS[] = { "RADAR_LOST", "RADAR_WALLET" };
+const size_t LOST_ITEMS_COUNT = sizeof(LOST_ITEMS) / sizeof(LOST_ITEMS[0]);
+
+const size_t MAX_PENDING_EVENTS = 10;           // FreeRTOS 跨核 Queue 容量上限
+const int HTTP_MAX_RETRIES = 2;                 // HTTP 上傳最大嘗試次數（首次 + 重試 1 次）
+const int WIFI_MAX_DISCONNECT_TICKS = 12;       // Wi-Fi 連續斷線重試上限（12 次 * 5 秒 = 60 秒後自動重啟）
+
+#endif

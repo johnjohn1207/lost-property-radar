@@ -10,7 +10,7 @@
 
 class RssiKalmanFilter {
 public:
-  RssiKalmanFilter(float processNoise = 0.065f, float measurementNoise = 2.5f)
+  RssiKalmanFilter(float processNoise = 0.4f, float measurementNoise = 1.5f)
     : _q(processNoise), _r(measurementNoise), _x(0.0f), _p(1.0f),
       _initialized(false), _lastUpdateMs(0) {}
 

@@ -123,10 +123,14 @@ bool postEventOnce(const String& jsonString) {
 bool sendGateEvent(const GateEvent& ev, bool isReplay) {
   bool lost = isLostItem(ev.itemName);
 
-  // 【邊緣降級運作】即時感應到掛失物時，不論網路狀態，現場立即觸發攔截警報
-  if (!isReplay && lost) {
-    Serial.println(">>> [警報] 偵測到已掛失物品！立即現場攔截 <<<");
-    playBuzzer(SOUND_ALERT);
+  // 【即時邊緣回饋】一偵測到過閘立刻響鈴（不等網路來回），上傳於背景接續執行
+  if (!isReplay) {
+    if (lost) {
+      Serial.println(">>> [警報] 偵測到已掛失物品！立即現場攔截 <<<");
+      playBuzzer(SOUND_ALERT);
+    } else {
+      playBuzzer(SOUND_SHORT_1); // 一般過閘立刻短鳴 1 聲
+    }
   }
 
   // 若目前斷網，即時事件直接寫入 LittleFS 離線快取，避免遺失
@@ -169,10 +173,7 @@ bool sendGateEvent(const GateEvent& ev, bool isReplay) {
 
   if (success) {
     Serial.println(">>> 上傳成功！ <<<");
-    blinkLed();
-    if (!isReplay && !lost) {
-      playBuzzer(SOUND_SHORT_1);
-    }
+    blinkLed(); // 板載藍燈閃爍代表雲端正式寫入完成
   } else {
     Serial.println(">>> 上傳失敗，已轉入 LittleFS 離線快取 <<<");
     if (!isReplay) {

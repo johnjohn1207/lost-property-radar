@@ -159,7 +159,7 @@ void bleInit(QueueHandle_t eventQueue,
 
   NimBLEDevice::init("");
   s_pBLEScan = NimBLEDevice::getScan();
-  s_pBLEScan->setScanCallbacks(&s_scanCallbacks, false);
+  s_pBLEScan->setScanCallbacks(&s_scanCallbacks, true); // true = 開啟重複封包回呼，0.3 秒內完成連續命中確認
   s_pBLEScan->setActiveScan(true);
   s_pBLEScan->setMaxResults(0); // 零快取模式，極致節省 RAM
   s_pBLEScan->setInterval(100);
