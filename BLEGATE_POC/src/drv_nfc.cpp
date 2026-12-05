@@ -14,7 +14,7 @@ static String s_lastUid = "";
 static unsigned long s_lastReadMs = 0;
 static const unsigned long NFC_COOLDOWN_MS = 3000; // 同張卡片 3 秒防抖
 
-// 將 UID 位元組陣列格式化為大寫冒號字串（例如 "83:A8:BB:33"）
+// 將 UID 位元組陣列格式化為大寫冒號字串（例如 "AA:BB:CC:DD"）
 static String formatUid(const byte* uidBytes, byte size) {
   String out = "";
   char buf[4];

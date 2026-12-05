@@ -32,7 +32,7 @@ const int LED_PIN = 2;                          // ESP32 板載藍色指示燈�
 const int BUZZER_PIN = 18;                      // 有源蜂鳴器控制腳位（未接蜂鳴器時設為 -1 即可關閉）
 const uint8_t NFC_I2C_ADDR = 0x28;              // PN512 NFC 模組 I2C 位址
 const int NFC_RST_PIN = 4;                      // PN512 RST 腳位（GPIO 4）
-const String ADMIN_CARD_UID = "83:A8:BB:33";    // 授權管理員 IC 白卡 UID（刷卡立即解除警報）
+const String ADMIN_CARD_UID = "AA:BB:CC:DD";    // 授權管理員 IC 白卡 UID（請替換為實際卡號）
 
 // 出廠預設掛失清單（開機後可於本機 Web 維護頁動態增刪，會以 NVS 為準）
 const String LOST_ITEMS[] = { "RADAR_LOST", "RADAR_WALLET" };
